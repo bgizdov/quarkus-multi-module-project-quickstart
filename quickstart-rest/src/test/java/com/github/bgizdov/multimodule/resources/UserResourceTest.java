@@ -26,4 +26,17 @@ class UserResourceTest {
         .body("firstName", is("Alice"))
         .body("lastName", is("Smith"));
   }
+
+  @Test
+  void getUnknownUserReturnsNotFoundTest() {
+    given()
+        .accept("application/json")
+        .get("/users/99")
+        .then()
+        .statusCode(404)
+        .contentType("application/json")
+        .body("error.status", is(404))
+        .body("error.code", is("user_not_found"))
+        .body("error.message", is("User not found with ID: 99"));
+  }
 }

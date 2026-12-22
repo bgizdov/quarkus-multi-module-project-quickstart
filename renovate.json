@@ -3,8 +3,8 @@
   "extends": ["config:recommended"],
   "packageRules": [
     {
-      "allowedVersions": "/^3\\.(20|27)\\..*/",
-      "description": "Pin Quarkus to 3.27 LTS",
+      "allowedVersions": "/^3\\.40\\..*/",
+      "description": "Pin Quarkus to 3.40 LTS",
       "matchPackageNames": [
         "io.quarkus{/,}**"
       ]
