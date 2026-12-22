@@ -17,16 +17,16 @@ public class GlobalErrorMapper {
    */
   @ServerExceptionMapper
   public RestResponse<ErrorResponse> mapException(QuickstartException exception) {
-    int code = this.getCodeFromException(exception);
-    String status = "internal_server_error";
+    int status = this.getCodeFromException(exception);
+    String code = "internal_server_error";
     String message = "Internal server error logged. Please try again later.";
     if (exception instanceof UserNotFoundException) {
-      code = 404;
-      status = "user_not_found";
+      status = 404;
+      code = "user_not_found";
       message = exception.getMessage();
     }
 
-    return this.buildResponse(code, message, status);
+    return this.buildResponse(status, code, message);
   }
 
   /**
